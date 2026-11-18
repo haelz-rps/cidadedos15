@@ -64,6 +64,5 @@ js/controles/         parser serial, repetição do joystick, teclado, Web Seria
 js/util/              geo, links, armazenamento
 vendor/qrcode.js      qrcode-generator 1.4.4 (MIT)
 arduino/joystick.ino  sketch do joystick
-test/                 testes (node --test)
 docs/                 design, plano e o protótipo antigo (docs/legado/)
 ```

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Totem Recife Antigo</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="map"></div>
+
+<section class="painel" aria-label="Lugares do Recife Antigo">
+  <header class="cabecalho">
+    <div class="logo" aria-hidden="true">RA</div>
+    <div>
+      <strong>Recife Antigo</strong>
+      <span>Escolha um lugar e veja o caminho a pé</span>
+    </div>
+  </header>
+  <p class="aqui">
+    <span class="ponto" aria-hidden="true"></span>
+    <span id="totemInfo">Você está aqui: <strong>CESAR, Prédio Brum</strong></span>
+  </p>
+  <ul class="lista" id="lista"></ul>
+</section>
+
+<aside class="rota-card" id="cardRota" aria-label="Rota até o lugar escolhido">
+  <div class="capa" id="rcCapa"></div>
+  <div class="dentro">
+    <h2 id="rcNome"></h2>
+    <p class="onde" id="rcOnde"></p>
+    <p class="aviso-rota" id="rcAviso" hidden>Sem roteamento online — linha reta, só indica a direção.</p>
+    <div class="metricas">
+      <div class="metrica"><strong id="rcDist"></strong><span>distância a pé</span></div>
+      <div class="metrica"><strong id="rcTempo"></strong><span>tempo estimado</span></div>
+    </div>
+    <div class="qr-area">
+      <div class="qr-box" id="qrBox" role="img" aria-label="QR code da rota a pé até o lugar escolhido"></div>
+      <p><strong>Leve a rota no celular</strong>Aponte a câmera para o código e abra o caminho no Google Maps.</p>
+    </div>
+    <p class="voltar-dica">Aperte o botão <b>●</b> de novo para voltar</p>
+  </div>
+</aside>
+
+<div id="avisoApp" class="aviso-app" hidden></div>
+
+<footer class="joy">
+  <span class="grupo"><b class="glifo" data-glifo="PREV">↑</b><b class="glifo" data-glifo="NEXT">↓</b> escolher o lugar</span>
+  <span class="grupo"><b class="glifo" data-glifo="SELECT">●</b> selecionar · ver caminho</span>
+  <span class="grupo"><b aria-hidden="true">●</b> apertar de novo · voltar</span>
+  <button type="button" id="btnSerial" class="conectar">Conectar joystick</button>
+</footer>
+
+<p id="status" class="sr-only" role="status" aria-live="polite"></p>
+
+<script src="vendor/qrcode.js"></script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

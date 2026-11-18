@@ -1,0 +1,11 @@
+{
+  "name": "totem-recife-antigo",
+  "version": "1.0.0",
+  "description": "Totem interativo do Recife Antigo — mapa 3D com joystick (CESAR School)",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "npx serve .",
+    "test": "node --test test/"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "sketch": "v0_totem.ino",
+  "board": "arduino:avr:uno",
+  "configuration": ""
+}

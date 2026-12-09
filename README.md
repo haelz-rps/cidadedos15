@@ -36,6 +36,27 @@ tudo: `↑ ↓` trocam, `Enter` seleciona/volta, `Esc` volta, `+ −` dão zoom.
 Também dá para digitar `PREV`, `NEXT` ou `SELECT` no monitor serial de outro
 sketch.
 
+## Voz (narração do caminho)
+
+Ao abrir a rota, o totem fala o trajeto em português: distância, tempo e as
+curvas ("Vire à direita na Rua do Bom Jesus e siga por 130 metros"). As
+manobras vêm do OSRM (`steps=true`) e o texto é montado em
+`js/audio/narracao.js`. A fala usa a Web Speech API (`js/audio/voz.js`), que
+escolhe primeiro uma voz neural pt-BR: **Google português do Brasil** no
+Chrome ou **Microsoft Francisca Online (Natural)** no Edge.
+
+- **Silenciar**: botão 🔊/🔇 na barra inferior ou tecla `M`. A escolha fica
+  salva no navegador.
+- **Trocar a voz**: seletor 🗣️ na barra inferior, com as vozes em português
+  do computador, marcadas como mulher ou homem e IA (neural). No Edge aparecem
+  Francisca e Thalita (mulher) e Antonio (homem); no Chrome, a voz do Google
+  (mulher); no Windows, Maria (mulher) e Daniel (homem). Ao trocar, a voz se
+  apresenta uma vez, e a escolha fica salva.
+- A narração é dita **2 vezes** e para. Também para quando a pessoa troca de
+  lugar ou volta.
+- O Chrome só libera o áudio depois de um clique ou tecla na página. No
+  totem, o clique em **Conectar joystick** já conta.
+
 ## Trocar fotos e lugares
 
 - **Fotos**: coloque `assets/img/<id>.jpg` (ex.: `assets/img/marco-zero.jpg`).

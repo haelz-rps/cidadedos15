@@ -49,7 +49,18 @@
   <span class="grupo"><b class="glifo" data-glifo="PREV">↑</b><b class="glifo" data-glifo="NEXT">↓</b> escolher o lugar</span>
   <span class="grupo"><b class="glifo" data-glifo="SELECT">●</b> selecionar · ver caminho</span>
   <span class="grupo"><b aria-hidden="true">●</b> apertar de novo · voltar</span>
-  <button type="button" id="btnSerial" class="conectar">Conectar joystick</button>
+  <span class="botoes">
+    <label class="conectar escolher-voz" id="caixaVoz" hidden title="Escolha a voz que narra o caminho">
+      <span aria-hidden="true">🗣️</span>
+      <span class="sr-only">Voz da narração</span>
+      <select id="selVoz"></select>
+    </label>
+    <button type="button" id="btnVoz" class="conectar voz" aria-pressed="false"
+            title="Liga ou silencia a voz que narra o caminho (tecla M)">
+      <span class="voz-icone" aria-hidden="true">🔊</span> <span class="voz-texto">Voz ligada</span>
+    </button>
+    <button type="button" id="btnSerial" class="conectar">Conectar joystick</button>
+  </span>
 </footer>
 
 <p id="status" class="sr-only" role="status" aria-live="polite"></p>

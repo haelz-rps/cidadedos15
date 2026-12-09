@@ -95,7 +95,7 @@ body {
 .joy {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 10; height: var(--joy-altura);
   background: #13202ef0; color: #fff;
-  display: flex; align-items: center; justify-content: center; gap: 34px;
+  display: flex; align-items: center; gap: 28px; padding: 0 12px 0 24px;
   font-size: 15px; backdrop-filter: blur(6px);
 }
 .joy b {
@@ -103,17 +103,34 @@ body {
   background: #ffffff1a; border: 1.5px solid #ffffff55; border-radius: 8px;
   font-size: 14px; margin-right: 8px;
 }
-.joy .grupo { display: flex; align-items: center; }
+.joy .grupo { display: flex; align-items: center; white-space: nowrap; flex-shrink: 0; }
+/* Sem espaço para tudo: as dicas menos importantes saem antes de sobrepor os botões. */
+@media (max-width: 1440px) { .joy .grupo:nth-of-type(3) { display: none; } }
+@media (max-width: 1160px) { .joy .grupo:nth-of-type(2) { display: none; } }
+@media (max-width: 900px)  { .joy .grupo { display: none; } }
 .glifo { transition: background .15s, box-shadow .15s; }
 .glifo.acionado { background: var(--accent); box-shadow: 0 0 0 3px #5ec2e855; border-color: #8fd3f0; }
 
+.botoes {
+  margin-left: auto; /* empurra os botões para a direita, sem sobrepor as dicas */
+  display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+}
 .conectar {
-  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
   font: inherit; font-size: 12.5px; color: #fff; cursor: pointer;
   background: #ffffff14; border: 1.5px solid #ffffff44; border-radius: 999px; padding: 6px 14px;
 }
 .conectar:hover:not(:disabled) { border-color: #8fd3f0; }
 .conectar:disabled { opacity: .65; cursor: default; }
+.voz { display: inline-flex; align-items: center; gap: 6px; }
+.voz[aria-pressed="true"] { background: #e8505b33; border-color: #e8505b99; }
+.escolher-voz { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; }
+.escolher-voz[hidden] { display: none; }
+.escolher-voz select {
+  font: inherit; color: #fff; background: transparent; border: 0; cursor: pointer;
+  max-width: 190px; outline: none;
+}
+.escolher-voz select option { color: #13202e; background: #fff; }
+.escolher-voz:focus-within { border-color: #8fd3f0; }
 
 /* ---------- Card da rota ---------- */
 .rota-card {

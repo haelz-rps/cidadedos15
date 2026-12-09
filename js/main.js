@@ -15,6 +15,8 @@ import { resolverFoto } from './ui/fotos.js';
 import { piscarGlifo } from './ui/feedback.js';
 import { instalarTeclado } from './controles/teclado.js';
 import { instalarSerial } from './controles/serial.js';
+import { criarVoz, rotuloDaVoz } from './audio/voz.js';
+import { montarNarracao } from './audio/narracao.js';
 
 // ---------- Estado e dados ----------
 const estado = criarEstado(LUGARES.length);
@@ -43,6 +45,56 @@ function infoTotem() {
   const el = document.getElementById('totemInfo');
   el.innerHTML = 'Você está aqui: <strong>CESAR, Prédio Brum</strong>';
   el.parentElement.title = TEXTO_ORIGEM[totem.origem] || '';
+}
+
+// ---------- Voz (narração do caminho) ----------
+const btnVoz = document.getElementById('btnVoz');
+function mostrarEstadoVoz(mudo) {
+  btnVoz.setAttribute('aria-pressed', String(mudo));
+  btnVoz.querySelector('.voz-icone').textContent = mudo ? '🔇' : '🔊';
+  btnVoz.querySelector('.voz-texto').textContent = mudo ? 'Voz silenciada' : 'Voz ligada';
+}
+const caixaVoz = document.getElementById('caixaVoz');
+const selVoz = document.getElementById('selVoz');
+
+// Preenche o seletor com as vozes em português (a lista chega assíncrona).
+function listarVozesNaTela(vozes, atual) {
+  selVoz.innerHTML = '';
+  for (const v of vozes) {
+    const op = document.createElement('option');
+    op.value = v.name;
+    op.textContent = rotuloDaVoz(v);
+    op.title = v.name;
+    if (atual && v.name === atual.name) op.selected = true;
+    selVoz.appendChild(op);
+  }
+  caixaVoz.hidden = vozes.length < 2; // com uma voz só não há o que escolher
+}
+
+const voz = criarVoz({
+  aoMudar: (mudo) => {
+    mostrarEstadoVoz(mudo);
+    statusAcessivel(mudo ? 'Voz silenciada.' : 'Voz ligada.');
+  },
+  aoListar: listarVozesNaTela
+});
+if (voz.disponivel) {
+  mostrarEstadoVoz(voz.mudo);
+  btnVoz.addEventListener('click', () => voz.alternarMudo());
+  selVoz.addEventListener('change', () => {
+    voz.definirVoz(selVoz.value);
+    const nome = rotuloDaVoz(voz.vozes.find((v) => v.name === selVoz.value) || {}).split(' · ')[0];
+    voz.falar('Olá! Eu sou a voz ' + nome + '.', { vezes: 1 }); // amostra, uma vez só
+    statusAcessivel('Voz trocada para ' + nome + '.');
+  });
+  // Setas dentro do seletor trocam a voz, não o lugar do mapa.
+  selVoz.addEventListener('keydown', (e) => e.stopPropagation());
+  document.addEventListener('keydown', (e) => {
+    if ((e.key === 'm' || e.key === 'M') && !e.ctrlKey && !e.metaKey && !e.altKey) voz.alternarMudo();
+  });
+} else {
+  btnVoz.hidden = true; // navegador sem síntese de voz
+  caixaVoz.hidden = true;
 }
 
 // ---------- UI (independente do mapa) ----------
@@ -142,6 +194,7 @@ function selecionarDireto(i) {
 function aplicarEfeitos(efeitos) {
   for (const ef of efeitos) {
     if (ef.tipo === 'selecionar') {
+      voz.parar();
       painel.atualizarSelecao(ef.indice);
       if (marcadores) marcadores.atualizarSelecao(ef.indice);
       if (mapaPronto) {
@@ -154,6 +207,7 @@ function aplicarEfeitos(efeitos) {
       abrirRota(ef.indice);
     } else if (ef.tipo === 'fecharRota') {
       pedido++;
+      voz.parar();
       cardRota.fechar();
       if (mapaPronto) limparRota(map, marcadores && marcadores.caminhante);
     } else if (ef.tipo === 'visaoGeral') {
@@ -180,6 +234,7 @@ async function abrirRota(i) {
   if (meu !== pedido) return; // o usuário já mudou de ideia
 
   cardRota.atualizarRota(rota, false);
+  voz.falar(montarNarracao(l, rota));
 
   if (!mapaPronto || !marcadores) {
     statusAcessivel(l.nome + ': ' + Math.round(rota.dist) + ' metros a pé. ' +

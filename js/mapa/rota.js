@@ -21,7 +21,7 @@ export function rotaFallback(origem, destino) {
 
 export async function buscarRota(origem, destino, timeoutMs = 9000) {
   const url = OSRM + origem.lon + ',' + origem.lat + ';' + destino.lon + ',' + destino.lat +
-    '?overview=full&geometries=geojson';
+    '?overview=full&geometries=geojson&steps=true';
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), timeoutMs);
   try {
@@ -33,11 +33,30 @@ export async function buscarRota(origem, destino, timeoutMs = 9000) {
       coords: j.routes[0].geometry.coordinates,
       dist: j.routes[0].distance,
       seg: j.routes[0].duration,
-      estimada: false
+      estimada: false,
+      passos: passosDaResposta(j.routes[0])
     };
   } finally {
     clearTimeout(timer);
   }
+}
+
+// Passos (manobras) do OSRM num formato enxuto para a narração por voz.
+export function passosDaResposta(rota) {
+  const passos = [];
+  for (const perna of rota.legs || []) {
+    for (const s of perna.steps || []) {
+      const m = s.maneuver || {};
+      passos.push({
+        tipo: m.type,
+        modificador: m.modifier,
+        rua: s.name || '',
+        bearing: m.bearing_after,
+        dist: s.distance || 0
+      });
+    }
+  }
+  return passos;
 }
 
 const VAZIO = { type: 'FeatureCollection', features: [] };

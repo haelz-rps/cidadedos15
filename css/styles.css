@@ -250,7 +250,8 @@ button:focus-visible { outline: 2px solid #8fd3f0; outline-offset: 2px; }
 
 /* Aviso visível (mapa fora do ar, erro de serial…) */
 .aviso-app {
-  position: absolute; right: 12px; bottom: calc(var(--joy-altura) + 12px); z-index: 11;
+  /* acima da faixa da apresentação (z-index 12), que em telas estreitas chega até aqui */
+  position: absolute; right: 12px; bottom: calc(var(--joy-altura) + 12px); z-index: 13;
   max-width: 340px; background: #13202eee; color: #fff; font-size: 13px; line-height: 1.4;
   border-left: 4px solid #e8a13c; border-radius: 10px; padding: 10px 14px;
   box-shadow: var(--shadow); backdrop-filter: blur(6px);

@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync } from 'node:fs';
-import { LUGARES, TEMPOS, IMAGENS_DESCANSO, TOTEM_PADRAO } from '../js/config.js';
+import { LUGARES, TEMPOS, IMAGENS_DESCANSO, TOTEM } from '../js/config.js';
 
 const RAIZ = new URL('../', import.meta.url);
 // Bairro do Recife (Recife Antigo), com folga de algumas quadras.
@@ -29,7 +29,7 @@ test('todos os lugares (e o totem) ficam no Recife Antigo', () => {
   for (const l of LUGARES) {
     assert.ok(dentro(l), l.id + ' está fora do bairro: ' + l.lat + ', ' + l.lon + ' (lon e lat trocados?)');
   }
-  assert.ok(dentro(TOTEM_PADRAO), 'totem fora do bairro');
+  assert.ok(dentro(TOTEM), 'totem fora do bairro');
 });
 
 test('lugares diferentes não ficam no mesmo ponto (pinos sobrepostos)', () => {
@@ -68,4 +68,9 @@ test('tempos fazem sentido juntos', () => {
   assert.ok(TEMPOS.descansoMs > TEMPOS.inatividadeMs,
     'a tela inicial deve voltar depois do reenquadramento (descansoMs > inatividadeMs)');
   assert.ok(TEMPOS.repeticaoIntervalo > 0 && TEMPOS.repeticaoAtraso >= TEMPOS.repeticaoIntervalo);
+});
+
+test('o totem é fixo no CESAR Brum e não pode ser alterado', () => {
+  assert.deepEqual({ ...TOTEM }, { lon: -34.8720, lat: -8.0598 });
+  assert.ok(Object.isFrozen(TOTEM), 'TOTEM deve ser congelado (Object.freeze)');
 });

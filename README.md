@@ -97,7 +97,8 @@ Chrome ou **Microsoft Francisca Online (Natural)** no Edge.
 ## Papel de parede (sem interação)
 
 O site **abre nessa tela inicial**. Depois de **2 minutos** sem ninguém mexer (joystick, teclado, toque, clique ou
-rolagem no mapa), o totem cobre o mapa com as imagens da pasta `fotos/`, que
+rolagem no mapa), o totem cobre o mapa com as artes **"Recife em 15 minutos"**
+da pasta `fotos/` (uma por cor de fundo), que
 passam uma a uma a cada 8 s, com esmaecimento cruzado e um zoom lento. A
 imagem aparece sempre inteira; quando a proporção não bate com a tela (ex.: em
 retrato), uma versão desfocada dela preenche o fundo.
@@ -115,8 +116,10 @@ retrato), uma versão desfocada dela preenche o fundo.
   existir, o card mostra a letra do lugar. Veja `assets/img/README.md`.
 - **Lugares**: edite `js/config.js` (nome, nota, coordenadas e títulos da
   Wikipédia). A lista aceita qualquer quantidade de lugares.
-- **Posição do totem**: arraste o marcador verde no mapa; fica salva no
-  navegador (localStorage).
+- **Posição do totem**: é **fixa** no CESAR School, Prédio Brum (Rua do
+  Brum, 77): todas as rotas e distâncias partem dali. O marcador verde não
+  pode ser arrastado. Se o totem mudar de prédio, troque `TOTEM` em
+  `js/config.js`.
 
 ## Testes
 

@@ -1,10 +1,10 @@
 // Dados e constantes do totem. Coordenadas em [lon, lat] soltas como {lon, lat}.
-// A posição do totem é estimada; arraste o marcador no mapa para calibrar.
-// Coordenadas dos lugares conferidas no OpenStreetMap (o mesmo mapa do totem).
+// Coordenadas conferidas no OpenStreetMap (o mesmo mapa do totem).
 
-export const TOTEM_PADRAO = { lon: -34.8722, lat: -8.0592 };
-export const ENDERECO_TOTEM = 'Avenida Cais do Apolo, 77, Recife'; // CESAR School, Prédio Brum
-export const CHAVE_TOTEM = 'totem-recife-antigo';
+// Posição fixa do totem: CESAR School, Prédio Brum (Rua do Brum, 77). Não se
+// move: as rotas e distâncias sempre partem daqui. Daqui o roteador sai pela
+// própria Rua do Brum.
+export const TOTEM = Object.freeze({ lon: -34.8720, lat: -8.0598 });
 
 export const LUGARES = [
   {
@@ -125,22 +125,12 @@ export const TEMPOS = {
   apresentacaoMs: 3500       // ao selecionar: câmera gira em volta do lugar (0 desliga)
 };
 
-// Imagens do papel de parede, na ordem em que passam (pasta fotos/).
+// Imagens do papel de parede, na ordem em que passam (pasta fotos/): só as
+// artes "Recife em 15 minutos", uma por cor de fundo.
 export const IMAGENS_DESCANSO = [
-  'fotos/WhatsApp Image 2026-12-10 at 14.58.10.jpeg',
-  'fotos/WhatsApp Image 2026-12-10 at 14.58.10 (1).jpeg',
-  'fotos/WhatsApp Image 2026-12-10 at 14.58.10 (2).jpeg',
-  'fotos/WhatsApp Image 2026-12-10 at 14.58.11.jpeg',
-  'fotos/WhatsApp Image 2026-12-10 at 14.58.11 (1).jpeg',
-  'fotos/WhatsApp Image 2026-12-10 at 14.58.11 (2).jpeg',
-  'fotos/WhatsApp Image 2026-12-10 at 14.58.11 (3).jpeg',
-  'fotos/WhatsApp Image 2026-12-10 at 14.58.12.jpeg',
-  'fotos/WhatsApp Image 2026-12-10 at 14.58.12 (1).jpeg',
-  'fotos/WhatsApp Image 2026-12-10 at 14.58.12 (2).jpeg'
+  'fotos/WhatsApp Image 2026-12-10 at 14.58.10.jpeg',      // verde claro
+  'fotos/WhatsApp Image 2026-12-10 at 14.58.11 (3).jpeg',  // vermelho
+  'fotos/WhatsApp Image 2026-12-10 at 14.58.11 (1).jpeg',  // azul
+  'fotos/WhatsApp Image 2026-12-10 at 14.58.12 (1).jpeg',  // preto
+  'fotos/WhatsApp Image 2026-12-10 at 14.58.10 (1).jpeg'   // branco
 ];
-
-export const TEXTO_ORIGEM = {
-  estimada: 'Posição estimada. Arraste o totem no mapa até o prédio.',
-  endereco: 'Posição pelo endereço (Av. Cais do Apolo, 77). Arraste para ajustar.',
-  ajustada: 'Posição ajustada por você.'
-};

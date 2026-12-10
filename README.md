@@ -124,9 +124,21 @@ retrato), uma versão desfocada dela preenche o fundo.
 npm test             # node --test: roda todos os arquivos test/*.test.js
 ```
 
-Hoje os testes cobrem a narração (frases, distâncias, nomes de ruas) e a voz
-(escolha da voz, repetição em 2 vezes, silenciar), com um sintetizador falso,
-sem precisar de navegador.
+Os testes rodam sem navegador e cobrem:
+
+- **narração e voz**: frases, distâncias, nomes de ruas, escolha da voz,
+  repetição em 2 vezes e silenciar (com um sintetizador falso);
+- **máquina de estados**: lista ⇄ rota, voltar, inatividade, clique direto;
+- **joystick**: linhas `J,y,0,b` do Arduino, repetição ao segurar,
+  anti-repique do botão e escolha da porta serial;
+- **dados de `js/config.js`**: lugares dentro do Recife Antigo, ids e nomes
+  sem repetição, fotos locais com nome válido, imagens do papel de parede
+  existentes e tempos coerentes. Se alguém digitar uma coordenada errada ou
+  esquecer uma imagem, o teste acusa antes de chegar ao totem.
+
+As coordenadas dos lugares foram conferidas no OpenStreetMap (o mesmo mapa do
+totem). Ao adicionar um lugar, prefira um ponto na **entrada** dele: um ponto
+no meio de um prédio pode cair num caminho interno e gerar uma rota com volta.
 
 ## Estrutura
 

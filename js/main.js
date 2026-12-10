@@ -346,6 +346,20 @@ function emitir(cmd) {
   aplicarEfeitos(estado.aplicar(cmd));
 }
 
+// Depois de um clique ou toque num botão ou no seletor de voz, o foco sai dele:
+// senão o Enter acionaria o botão de novo e as setas trocariam a voz, em vez de
+// mexer na lista. Quem navega só pelo teclado (Tab) mantém o foco normal.
+let ultimoFoiPonteiro = false;
+document.addEventListener('pointerdown', () => { ultimoFoiPonteiro = true; }, { capture: true });
+document.addEventListener('keydown', () => { ultimoFoiPonteiro = false; }, { capture: true });
+// No seletor, só depois de escolher (o clique nele serve para abrir a lista).
+for (const [tipo, seletor] of [['click', 'button'], ['change', 'select']]) {
+  document.addEventListener(tipo, (e) => {
+    const alvo = e.target.closest && e.target.closest(seletor);
+    if (alvo && ultimoFoiPonteiro) alvo.blur();
+  });
+}
+
 instalarTeclado(emitir, map);
 instalarSerial({
   botao: document.getElementById('btnSerial'),

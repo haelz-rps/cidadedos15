@@ -2,7 +2,7 @@
 // O painel, o card e o QR funcionam mesmo sem o mapa (que pode falhar sem rede);
 // toda operação de mapa é condicionada a mapaPronto.
 
-import { LUGARES, TOTEM_PADRAO, ENDERECO_TOTEM, CHAVE_TOTEM, TEMPOS, TEXTO_ORIGEM } from './config.js';
+import { LUGARES, TOTEM_PADRAO, ENDERECO_TOTEM, CHAVE_TOTEM, TEMPOS, TEXTO_ORIGEM, IMAGENS_DESCANSO } from './config.js';
 import { criarEstado } from './estado.js';
 import { lerJSON, gravarJSON } from './util/armazenamento.js';
 import { criarMapa, criarCamera } from './mapa/mapa.js';
@@ -11,8 +11,10 @@ import { criarMarcadores } from './mapa/marcadores.js';
 import { prepararCamadas, buscarRota, rotaFallback, definirRota, limparRota, animarRota } from './mapa/rota.js';
 import { criarPainel } from './ui/painel.js';
 import { criarCardRota } from './ui/cardRota.js';
+import { criarApresentacao } from './ui/apresentacao.js';
 import { resolverFoto } from './ui/fotos.js';
 import { piscarGlifo } from './ui/feedback.js';
+import { criarDescanso } from './ui/descanso.js';
 import { instalarTeclado } from './controles/teclado.js';
 import { instalarSerial } from './controles/serial.js';
 import { criarVoz, rotuloDaVoz } from './audio/voz.js';
@@ -99,6 +101,7 @@ if (voz.disponivel) {
 
 // ---------- UI (independente do mapa) ----------
 const cardRota = criarCardRota();
+const apresentacao = criarApresentacao();
 const painel = criarPainel({
   lugares: LUGARES,
   totem,
@@ -208,6 +211,7 @@ function aplicarEfeitos(efeitos) {
     } else if (ef.tipo === 'fecharRota') {
       pedido++;
       voz.parar();
+      encerrarApresentacao();
       cardRota.fechar();
       if (mapaPronto) limparRota(map, marcadores && marcadores.caminhante);
     } else if (ef.tipo === 'visaoGeral') {
@@ -216,21 +220,53 @@ function aplicarEfeitos(efeitos) {
   }
 }
 
+// ---------- Apresentação do lugar ----------
+// Enquanto a câmera gira em volta do lugar, a rota já está sendo calculada:
+// a apresentação esconde a espera do OSRM. O botão pula direto para o caminho.
+let pularApresentacao = null;
+
+function apresentarLugar(i) {
+  const l = LUGARES[i];
+  const duracao = TEMPOS.apresentacaoMs;
+  apresentacao.mostrar({ lugar: l, letra: String.fromCharCode(65 + i), foto: fotos[i], duracao });
+  camera.apresentar(l, duracao);
+  statusAcessivel(l.nome + ', ' + l.nota + '. Aperte o botão para ir direto ao caminho.');
+  return new Promise((resolver) => {
+    const timer = setTimeout(fim, duracao);
+    function fim() {
+      clearTimeout(timer);
+      pularApresentacao = null;
+      apresentacao.esconder();
+      resolver();
+    }
+    pularApresentacao = fim;
+  });
+}
+
+function encerrarApresentacao() {
+  if (!pularApresentacao) return;
+  pularApresentacao();
+  if (mapaPronto) camera.pararApresentacao();
+}
+
 async function abrirRota(i) {
   const l = LUGARES[i];
   const meu = ++pedido;
 
-  // O card abre na hora: o QR e a estimativa só dependem dos dois pontos.
+  // A busca começa já, em paralelo com a apresentação.
   const estimativa = rotaFallback(totem, l);
+  const buscando = buscarRota(totem, l, 5000).catch(() => estimativa);
+
+  if (mapaPronto && TEMPOS.apresentacaoMs > 0) {
+    await apresentarLugar(i);
+    if (meu !== pedido) return; // trocou de lugar ou voltou durante a apresentação
+  }
+
+  // O card abre com a estimativa e o QR (que só dependem dos dois pontos).
   cardRota.abrir({ lugar: l, rota: estimativa, foto: fotos[i], totem, calculando: true });
   statusAcessivel('Calculando o caminho até ' + l.nome + '…');
 
-  let rota;
-  try {
-    rota = await buscarRota(totem, l, 5000);
-  } catch (e) {
-    rota = estimativa;
-  }
+  const rota = await buscando;
   if (meu !== pedido) return; // o usuário já mudou de ideia
 
   cardRota.atualizarRota(rota, false);
@@ -255,18 +291,55 @@ async function abrirRota(i) {
   }, 700);
 }
 
+// ---------- Papel de parede ----------
+const descanso = criarDescanso({
+  imagens: IMAGENS_DESCANSO,
+  trocaMs: TEMPOS.descansoTrocaMs,
+  aoAcordar: () => {
+    reiniciarInatividade();
+    statusAcessivel('Use o joystick ou as setas para escolher um lugar.');
+  }
+});
+
+// Qualquer toque, clique, rolagem ou tecla conta como interação. Com o papel de
+// parede na tela, a tecla só acorda o totem (não troca o lugar nem a voz).
+['pointerdown', 'wheel', 'touchstart'].forEach((tipo) => {
+  document.addEventListener(tipo, () => { if (!descanso.ativo) reiniciarInatividade(); },
+    { capture: true, passive: true });
+});
+document.addEventListener('keydown', (e) => {
+  if (descanso.ativo) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    descanso.acordar();
+    return;
+  }
+  reiniciarInatividade();
+}, { capture: true });
+
 // ---------- Comandos ----------
 let timerInatividade = 0;
+let timerDescanso = 0;
 function reiniciarInatividade() {
   clearTimeout(timerInatividade);
   timerInatividade = setTimeout(() => {
     aplicarEfeitos(estado.aplicar('INATIVIDADE'));
   }, TEMPOS.inatividadeMs);
+  clearTimeout(timerDescanso);
+  timerDescanso = setTimeout(() => {
+    voz.parar();
+    descanso.iniciar();
+  }, TEMPOS.descansoMs);
 }
 
 function emitir(cmd) {
+  // Com o papel de parede na tela, o primeiro comando do joystick só acorda o totem.
+  if (descanso.ativo) { descanso.acordar(); return; }
+  console.log('[Comando]', cmd); // diagnóstico: o que de fato move o site
   piscarGlifo(cmd);
   reiniciarInatividade();
+  // Durante a apresentação, o botão pula para o caminho (em vez de voltar).
+  if (cmd === 'SELECT' && pularApresentacao) { encerrarApresentacao(); return; }
   aplicarEfeitos(estado.aplicar(cmd));
 }
 
@@ -277,3 +350,4 @@ instalarSerial({
   aoEstado: (texto) => { statusAcessivel(texto); mostrarAviso(texto, 8000); }
 });
 reiniciarInatividade();
+descanso.iniciar(); // o totem abre na tela inicial (papel de parede)

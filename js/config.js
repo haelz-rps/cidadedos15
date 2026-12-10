@@ -40,14 +40,101 @@ export const LUGARES = [
     nota: 'Av. Alfredo Lisboa',
     lon: -34.8714, lat: -8.0636,
     wiki: ['Caixa Cultural', 'Caixa Econômica Federal']
+  },
+  {
+    id: 'cais-do-sertao',
+    nome: 'Museu Cais do Sertão',
+    nota: 'Av. Alfredo Lisboa',
+    lon: -34.8702, lat: -8.0614,
+    wiki: ['Cais do Sertão', 'Museu Cais do Sertão', 'Luiz Gonzaga']
+  },
+  {
+    id: 'centro-artesanato',
+    nome: 'Centro de Artesanato de Pernambuco',
+    nota: 'Marco Zero, Armazém 11',
+    lon: -34.8705, lat: -8.0626,
+    wiki: ['Centro de Artesanato de Pernambuco', 'Artesanato']
+  },
+  {
+    id: 'bonecos-gigantes',
+    nome: 'Embaixada dos Bonecos Gigantes',
+    nota: 'Rua do Bom Jesus',
+    lon: -34.8719, lat: -8.0622,
+    wiki: ['Embaixada dos Bonecos Gigantes', 'Bonecos gigantes de Olinda']
+  },
+  {
+    id: 'paco-alfandega',
+    nome: 'Paço Alfândega',
+    nota: 'Rua da Alfândega',
+    lon: -34.8737, lat: -8.0648,
+    wiki: ['Paço Alfândega', 'Alfândega do Recife']
+  },
+  {
+    id: 'madre-de-deus',
+    nome: 'Igreja da Madre de Deus',
+    nota: 'Rua da Madre de Deus',
+    lon: -34.8733, lat: -8.0656,
+    wiki: ['Igreja da Madre de Deus (Recife)', 'Igreja Madre de Deus (Recife)']
+  },
+  {
+    id: 'rua-da-moeda',
+    nome: 'Rua da Moeda',
+    nota: 'Bares e casarões',
+    lon: -34.8724, lat: -8.0640,
+    wiki: ['Rua da Moeda', 'Bairro do Recife']
+  },
+  {
+    id: 'centro-cultural-correios',
+    nome: 'Centro Cultural Correios',
+    nota: 'Av. Marquês de Olinda',
+    lon: -34.8741, lat: -8.0619,
+    wiki: ['Centro Cultural Correios Recife', 'Centro Cultural Correios']
+  },
+  {
+    id: 'teatro-apolo',
+    nome: 'Teatro Apolo',
+    nota: 'Rua do Apolo',
+    lon: -34.8736, lat: -8.0601,
+    wiki: ['Teatro Apolo (Recife)', 'Teatro Apolo']
+  },
+  {
+    id: 'igreja-do-pilar',
+    nome: 'Igreja do Pilar',
+    nota: 'Rua de São Jorge',
+    lon: -34.8706, lat: -8.0538,
+    wiki: ['Igreja de Nossa Senhora do Pilar (Recife)', 'Igreja do Pilar (Recife)']
+  },
+  {
+    id: 'forte-do-brum',
+    nome: 'Forte do Brum',
+    nota: 'Praça Comunidade Luso-Brasileira',
+    lon: -34.8712, lat: -8.0526,
+    wiki: ['Forte do Brum', 'Forte de São João Batista do Brum']
   }
 ];
 
 export const TEMPOS = {
   repeticaoAtraso: 450,      // ms segurando o joystick até a primeira repetição
   repeticaoIntervalo: 300,   // ms entre repetições seguintes
-  inatividadeMs: 90000       // sem comandos por 90 s -> volta à visão geral
+  inatividadeMs: 90000,      // sem comandos por 90 s -> volta à visão geral
+  descansoMs: 120000,        // sem interação por 2 min -> papel de parede
+  descansoTrocaMs: 8000,     // tempo de cada imagem do papel de parede
+  apresentacaoMs: 3500       // ao selecionar: câmera gira em volta do lugar (0 desliga)
 };
+
+// Imagens do papel de parede, na ordem em que passam (pasta fotos/).
+export const IMAGENS_DESCANSO = [
+  'fotos/WhatsApp Image 2026-12-10 at 14.58.10.jpeg',
+  'fotos/WhatsApp Image 2026-12-10 at 14.58.10 (1).jpeg',
+  'fotos/WhatsApp Image 2026-12-10 at 14.58.10 (2).jpeg',
+  'fotos/WhatsApp Image 2026-12-10 at 14.58.11.jpeg',
+  'fotos/WhatsApp Image 2026-12-10 at 14.58.11 (1).jpeg',
+  'fotos/WhatsApp Image 2026-12-10 at 14.58.11 (2).jpeg',
+  'fotos/WhatsApp Image 2026-12-10 at 14.58.11 (3).jpeg',
+  'fotos/WhatsApp Image 2026-12-10 at 14.58.12.jpeg',
+  'fotos/WhatsApp Image 2026-12-10 at 14.58.12 (1).jpeg',
+  'fotos/WhatsApp Image 2026-12-10 at 14.58.12 (2).jpeg'
+];
 
 export const TEXTO_ORIGEM = {
   estimada: 'Posição estimada. Arraste o totem no mapa até o prédio.',

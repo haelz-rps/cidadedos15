@@ -169,6 +169,44 @@ body {
 .voltar-dica { margin: 12px 0 0; font-size: 12px; color: var(--ink-soft); text-align: center; }
 .voltar-dica b { font-weight: 700; color: var(--ink); background: none; border: none; }
 
+/* ---------- Apresentação do lugar (ao selecionar) ---------- */
+.apresentacao {
+  --duracao: 3500ms;
+  position: absolute; z-index: 12; bottom: calc(var(--joy-altura) + 24px);
+  left: calc(var(--painel-largura) + 40px); right: 24px; max-width: 620px; margin: 0 auto;
+  display: flex; align-items: center; gap: 16px; overflow: hidden;
+  background: var(--paper); border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 12px 18px 16px 12px;
+  opacity: 0; transform: translateY(24px); transition: opacity .4s, transform .4s;
+  pointer-events: none;
+}
+.apresentacao.aberta { opacity: 1; transform: none; }
+.ap-foto {
+  width: 150px; height: 104px; flex: none; border-radius: 12px;
+  background: var(--pin) center/cover no-repeat;
+  display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 34px;
+}
+.apresentacao.aberta .ap-foto { animation: ap-zoom var(--duracao) linear both; }
+@keyframes ap-zoom { from { background-size: 100%; } to { background-size: 112%; } }
+.ap-texto { min-width: 0; }
+.ap-rotulo {
+  font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--accent);
+}
+.apresentacao h2 { margin: 2px 0 2px; font-size: 22px; line-height: 1.15; }
+.apresentacao p { margin: 0; font-size: 13.5px; color: var(--ink-soft); }
+.apresentacao .ap-dica { margin-top: 8px; font-size: 12px; }
+.ap-dica b {
+  display: inline-grid; place-items: center; width: 18px; height: 18px; margin-right: 4px;
+  border-radius: 50%; background: var(--accent); color: #fff; font-size: 9px;
+}
+.ap-progresso {
+  position: absolute; left: 0; bottom: 0; height: 4px; width: 100%;
+  background: var(--accent); transform-origin: left; transform: scaleX(0);
+}
+.apresentacao.aberta .ap-progresso { animation: ap-progresso var(--duracao) linear both; }
+@keyframes ap-progresso { to { transform: scaleX(1); } }
+
 /* ---------- Marcadores no mapa ---------- */
 .pino { width: 48px; height: 58px; cursor: pointer; }
 .pino .bola {
@@ -220,8 +258,44 @@ button:focus-visible { outline: 2px solid #8fd3f0; outline-offset: 2px; }
 /* A atribuição do mapa (OSM/OpenFreeMap) precisa ficar visível acima da barra */
 .maplibregl-ctrl-bottom-left, .maplibregl-ctrl-bottom-right { bottom: var(--joy-altura); }
 
+/* ---------- Papel de parede (sem interação) ---------- */
+.descanso {
+  position: fixed; inset: 0; z-index: 100; overflow: hidden; cursor: pointer;
+  background: #13202e; opacity: 0; transition: opacity .9s ease;
+}
+.descanso.ativo { opacity: 1; }
+.descanso .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.8s ease-in-out; }
+.descanso .slide.visivel { opacity: 1; }
+/* Fundo desfocado da própria imagem: preenche as sobras de imagens em retrato. */
+.descanso .slide-fundo {
+  position: absolute; inset: -40px; background: center / cover no-repeat;
+  filter: blur(28px) brightness(.85);
+}
+/* Imagem inteira (sem cortar o texto), com zoom lento enquanto está na tela. */
+.descanso .slide-img {
+  position: absolute; inset: 0; background: center / contain no-repeat;
+  transform: scale(1); transition: transform 10s linear;
+}
+.descanso .slide.visivel .slide-img { transform: scale(1.05); }
+.descanso-dica {
+  position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); margin: 0;
+  display: inline-flex; align-items: center; gap: 10px;
+  background: #13202ecc; color: #fff; font-size: 16px; font-weight: 700;
+  padding: 10px 20px; border-radius: 999px; backdrop-filter: blur(6px);
+  animation: respirar 2.4s ease-in-out infinite;
+}
+.descanso-dica b {
+  display: inline-grid; place-items: center; width: 24px; height: 24px;
+  border-radius: 50%; background: var(--accent); font-size: 12px;
+}
+@keyframes respirar { 50% { opacity: .55; } }
+
 /* ---------- Movimento reduzido ---------- */
 @media (prefers-reduced-motion: reduce) {
   .totem-marc .halo { animation: none; }
   .item, .item .foto, .rota-card, .pino .bola, .pino::after, .glifo { transition: none; }
+  .descanso .slide-img { transition: none; }
+  .descanso .slide.visivel .slide-img { transform: none; }
+  .descanso-dica { animation: none; }
+  .apresentacao, .apresentacao.aberta .ap-foto { transition: none; animation: none; }
 }

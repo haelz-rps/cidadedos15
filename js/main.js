@@ -127,10 +127,12 @@ LUGARES.forEach((l, i) => {
 });
 
 // ---------- Mapa ----------
-const map = criarMapa('map', totem);
-const camera = criarCamera(map, LUGARES, () => totem);
+// Sem a biblioteca do mapa (CDN fora do ar ao ligar o totem), map fica null e
+// o resto segue: lista, card, QR, teclado e joystick não dependem dele.
+const map = typeof maplibregl !== 'undefined' ? criarMapa('map', totem) : null;
+const camera = map ? criarCamera(map, LUGARES, () => totem) : null;
 
-map.on('load', () => {
+map?.on('load', () => {
   mapaPronto = true;
   melhorarEstilo(map);
   prepararCamadas(map);
@@ -158,14 +160,15 @@ map.on('load', () => {
 });
 
 let avisouErroMapa = false;
-map.on('error', (e) => {
+function avisarSemMapa(motivo) {
   if (avisouErroMapa || mapaPronto) return;
   avisouErroMapa = true;
-  const motivo = (e && e.error && e.error.message) || 'erro de rede';
   mostrarAviso('Não consegui carregar o mapa (' + motivo + '). ' +
     'A lista, as distâncias e o QR code continuam funcionando.');
   statusAcessivel('Não consegui carregar o mapa. A lista e o QR code continuam funcionando.');
-});
+}
+map?.on('error', (e) => avisarSemMapa((e && e.error && e.error.message) || 'erro de rede'));
+if (!map) avisarSemMapa('sem internet');
 
 // Acha o endereço da CESAR School uma vez (Nominatim); falhou, fica a estimativa.
 async function geocodificarTotem() {

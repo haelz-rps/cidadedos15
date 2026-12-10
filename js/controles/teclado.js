@@ -9,8 +9,8 @@ export function instalarTeclado(emitir, map) {
     else if (e.key === 'Enter') emitir('SELECT');
     // Esc = "voltar": fecha a rota se aberta, senão reenquadra — os mesmos efeitos de INATIVIDADE.
     else if (e.key === 'Escape') emitir('INATIVIDADE');
-    else if (e.key === '+' || e.key === '=') map.zoomIn({ duration: 250 });
-    else if (e.key === '-' || e.key === '_') map.zoomOut({ duration: 250 });
+    else if (e.key === '+' || e.key === '=') map?.zoomIn({ duration: 250 });
+    else if (e.key === '-' || e.key === '_') map?.zoomOut({ duration: 250 });
     else return;
 
     e.preventDefault();

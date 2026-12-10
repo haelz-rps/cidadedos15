@@ -9,6 +9,13 @@ const int PINO_LED   = 11;
 int ultimoY = 0;
 int ultimoB = 0;
 
+// Nível de cada direção com o joystick PARADO, lido no setup(). "Acionado" é
+// o nível oposto — assim funciona com a chave ligada no NA (repouso HIGH) ou
+// no NF (repouso LOW), sem o site ficar subindo/descendo sozinho.
+// Por isso: não segure o joystick enquanto o Arduino liga/conecta.
+int repousoCima  = HIGH;
+int repousoBaixo = HIGH;
+
 bool ledAceso = false;
 bool botaoAnterior = false;
 unsigned long tUltimoClique = 0;
@@ -26,14 +33,18 @@ void setup() {
   digitalWrite(PINO_LED, LOW);
   Serial.begin(115200);
 
-  botaoAnterior = botaoApertado(); 
+  botaoAnterior = botaoApertado();
+
+  delay(50); // deixa os pull-ups estabilizarem antes de calibrar
+  repousoCima  = digitalRead(PINO_CIMA);
+  repousoBaixo = digitalRead(PINO_BAIXO);
 }
 
 void loop() {
-  // Joystick
+  // Joystick: acionado = diferente do nível de repouso
   int y = 0;
-  if (digitalRead(PINO_CIMA) == LOW)  y = 1;
-  if (digitalRead(PINO_BAIXO) == LOW) y = -1;
+  if (digitalRead(PINO_CIMA)  != repousoCima)  y = 1;
+  if (digitalRead(PINO_BAIXO) != repousoBaixo) y = -1;
 
 
   bool botao = botaoApertado();

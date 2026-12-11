@@ -318,6 +318,15 @@ for (const [tipo, seletor] of [['click', 'button'], ['change', 'select']]) {
   });
 }
 
+// Toque (celular): a faixa da apresentação pula para o caminho e o "Voltar" do
+// card faz o mesmo que apertar o botão do joystick de novo.
+document.getElementById('apresentacao').addEventListener('click', () => {
+  if (pularApresentacao) emitir('SELECT');
+});
+document.getElementById('rcVoltar').addEventListener('click', () => {
+  if (estado.modo === 'rota') emitir('SELECT');
+});
+
 instalarTeclado(emitir, map);
 instalarSerial({
   botao: document.getElementById('btnSerial'),

@@ -2,7 +2,7 @@
 // imagens de fotos/ em sequência (esmaecimento cruzado + zoom lento).
 // Duas camadas se alternam: enquanto uma aparece, a outra prepara a próxima imagem.
 
-export function criarDescanso({ imagens, trocaMs, aoAcordar }) {
+export function criarDescanso({ imagens, trocaMs, aoIniciar, aoAcordar }) {
   const el = document.getElementById('descanso');
   const camadas = [...el.querySelectorAll('.slide')];
   let atual = 0;       // índice da imagem na tela
@@ -53,6 +53,7 @@ export function criarDescanso({ imagens, trocaMs, aoAcordar }) {
     void el.offsetWidth;
     el.classList.add('ativo');
     if (imagens.length > 1) timer = setTimeout(proxima, trocaMs);
+    if (aoIniciar) aoIniciar();
   }
 
   function acordar() {

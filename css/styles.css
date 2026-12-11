@@ -231,8 +231,7 @@ body {
 .pino.sel .bola { transform: scale(1.32); box-shadow: 0 0 0 3px var(--accent), 0 5px 14px rgba(0, 0, 0, .45); }
 .pino.sel::after { transform: scale(1.32) translateY(6px); }
 
-.totem-marc { width: 56px; height: 78px; position: relative; cursor: grab; }
-.totem-marc:active { cursor: grabbing; }
+.totem-marc { width: 56px; height: 78px; position: relative; }
 .totem-marc svg { filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .4)); }
 .totem-marc .halo {
   position: absolute; left: 50%; bottom: -4px; width: 20px; height: 20px; margin-left: -10px;

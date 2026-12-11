@@ -2,7 +2,7 @@
 // O painel, o card e o QR funcionam mesmo sem o mapa (que pode falhar sem rede);
 // toda operação de mapa é condicionada a mapaPronto.
 
-import { LUGARES, TOTEM, TEMPOS, IMAGENS_DESCANSO } from './config.js';
+import { LUGARES, TOTEM, TEMPOS, IMAGENS_DESCANSO, MUSICA_DESCANSO, VOLUME_MUSICA } from './config.js';
 import { criarEstado } from './estado.js';
 import { criarMapa, criarCamera } from './mapa/mapa.js';
 import { melhorarEstilo } from './mapa/estilo.js';
@@ -18,6 +18,7 @@ import { instalarTeclado } from './controles/teclado.js';
 import { instalarSerial } from './controles/serial.js';
 import { criarVoz, rotuloDaVoz } from './audio/voz.js';
 import { montarNarracao } from './audio/narracao.js';
+import { criarMusica } from './audio/musica.js';
 
 // ---------- Estado e dados ----------
 const estado = criarEstado(LUGARES.length);
@@ -253,10 +254,14 @@ async function abrirRota(i) {
 }
 
 // ---------- Papel de parede ----------
+// A música respeita o botão de silenciar (🔇) da barra inferior.
+const musica = criarMusica({ src: MUSICA_DESCANSO, volume: VOLUME_MUSICA, estaMudo: () => voz.mudo });
 const descanso = criarDescanso({
   imagens: IMAGENS_DESCANSO,
   trocaMs: TEMPOS.descansoTrocaMs,
+  aoIniciar: () => musica.tocar(),
   aoAcordar: () => {
+    musica.parar();
     reiniciarInatividade();
     statusAcessivel('Use o joystick ou as setas para escolher um lugar.');
   }
@@ -281,6 +286,8 @@ document.addEventListener('keydown', (e) => {
 // ---------- Comandos ----------
 let timerInatividade = 0;
 let timerDescanso = 0;
+// Para testar: http://localhost:3000/?descanso=10 abre o papel de parede após 10 s.
+const esperaDescansoMs = (Number(new URLSearchParams(location.search).get('descanso')) * 1000) || TEMPOS.descansoMs;
 function reiniciarInatividade() {
   clearTimeout(timerInatividade);
   timerInatividade = setTimeout(() => {
@@ -290,7 +297,7 @@ function reiniciarInatividade() {
   timerDescanso = setTimeout(() => {
     voz.parar();
     descanso.iniciar();
-  }, TEMPOS.descansoMs);
+  }, esperaDescansoMs);
 }
 
 function emitir(cmd) {

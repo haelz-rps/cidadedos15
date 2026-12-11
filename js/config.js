@@ -127,6 +127,11 @@ export const TEMPOS = {
 
 // Imagens do papel de parede, na ordem em que passam (pasta fotos/): só as
 // artes "Recife em 15 minutos", uma por cor de fundo.
+// Música da tela de repouso: toca em loop enquanto o papel de parede está na
+// tela. Coloque o arquivo em musica/ (mp3, ogg ou m4a). '' desliga.
+export const MUSICA_DESCANSO = 'musica/descanso.mp3';
+export const VOLUME_MUSICA = 0.5; // 0 a 1
+
 export const IMAGENS_DESCANSO = [
   'fotos/WhatsApp Image 2026-12-10 at 14.58.10.jpeg',      // verde claro
   'fotos/WhatsApp Image 2026-12-10 at 14.58.11 (3).jpeg',  // vermelho

@@ -66,3 +66,8 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# Música da tela de repouso (arquivo grande, fica só no totem)
+musica/*.mp3
+musica/*.ogg
+musica/*.m4a

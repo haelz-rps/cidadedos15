@@ -1,4 +1,4 @@
-// Marcadores do mapa: pinos circulares com foto, totem arrastável e caminhante.
+// Marcadores do mapa: pinos circulares com foto, totem (fixo) e caminhante.
 
 /* global maplibregl */
 
@@ -12,7 +12,7 @@ const SVG_TOTEM =
   '<rect x="10" y="54" width="10" height="6" rx="1.5" fill="#2f8f4e" stroke="#fff" stroke-width="1.5"/>' +
   '</svg>';
 
-export function criarMarcadores(map, { lugares, totem, aoClicarLugar, aoArrastarTotem, totemArrastavel = true }) {
+export function criarMarcadores(map, { lugares, totem, aoClicarLugar }) {
   const pinos = [];
 
   lugares.forEach((l, i) => {
@@ -31,14 +31,10 @@ export function criarMarcadores(map, { lugares, totem, aoClicarLugar, aoArrastar
 
   const elTotem = document.createElement('div');
   elTotem.className = 'totem-marc';
-  elTotem.title = totemArrastavel ? 'Totem. Arraste para ajustar a posição.' : 'Totem';
+  elTotem.title = 'Você está aqui: CESAR School, Prédio Brum';
   elTotem.innerHTML = '<span class="halo"></span>' + SVG_TOTEM;
-  const totemMarker = new maplibregl.Marker({ element: elTotem, anchor: 'bottom', draggable: totemArrastavel })
+  new maplibregl.Marker({ element: elTotem, anchor: 'bottom' })
     .setLngLat([totem.lon, totem.lat]).addTo(map);
-  totemMarker.on('dragend', () => {
-    const p = totemMarker.getLngLat();
-    aoArrastarTotem({ lon: p.lng, lat: p.lat });
-  });
 
   const dot = document.createElement('div');
   dot.className = 'caminhante';
@@ -52,9 +48,6 @@ export function criarMarcadores(map, { lugares, totem, aoClicarLugar, aoArrastar
       const bola = pinos[indice].querySelector('.bola');
       bola.style.backgroundImage = 'url("' + url + '")';
       bola.innerHTML = '';
-    },
-    moverTotem(pos) {
-      totemMarker.setLngLat([pos.lon, pos.lat]);
     },
     caminhante
   };

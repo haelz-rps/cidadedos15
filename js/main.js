@@ -2,9 +2,8 @@
 // O painel, o card e o QR funcionam mesmo sem o mapa (que pode falhar sem rede);
 // toda operação de mapa é condicionada a mapaPronto.
 
-import { LUGARES, TOTEM_PADRAO, ENDERECO_TOTEM, CHAVE_TOTEM, TEMPOS, TEXTO_ORIGEM, IMAGENS_DESCANSO } from './config.js';
+import { LUGARES, TOTEM, TEMPOS, IMAGENS_DESCANSO } from './config.js';
 import { criarEstado } from './estado.js';
-import { lerJSON, gravarJSON } from './util/armazenamento.js';
 import { criarMapa, criarCamera } from './mapa/mapa.js';
 import { melhorarEstilo } from './mapa/estilo.js';
 import { criarMarcadores } from './mapa/marcadores.js';
@@ -19,12 +18,10 @@ import { instalarTeclado } from './controles/teclado.js';
 import { instalarSerial } from './controles/serial.js';
 import { criarVoz, rotuloDaVoz } from './audio/voz.js';
 import { montarNarracao } from './audio/narracao.js';
-import { ehCelular } from './util/tela.js';
 
 // ---------- Estado e dados ----------
 const estado = criarEstado(LUGARES.length);
-let totem = lerJSON(CHAVE_TOTEM) ?? { ...TOTEM_PADRAO, origem: 'estimada' };
-if (!isFinite(totem.lon) || !isFinite(totem.lat)) totem = { ...TOTEM_PADRAO, origem: 'estimada' };
+const totem = TOTEM; // fixo no CESAR Brum (ver config.js)
 const fotos = new Array(LUGARES.length).fill(null);
 let pedido = 0;        // invalida rotas que chegam depois de o usuário mudar de ideia
 let mapaPronto = false;
@@ -40,14 +37,6 @@ function mostrarAviso(texto, duracaoMs) {
   el.hidden = false;
   clearTimeout(timerAviso);
   if (duracaoMs) timerAviso = setTimeout(() => { el.hidden = true; }, duracaoMs);
-}
-
-function infoTotem() {
-  // O chip público mostra só o texto aprovado; a origem da posição vai para
-  // o title (depuração) e para a região de status acessível.
-  const el = document.getElementById('totemInfo');
-  el.innerHTML = 'Você está aqui: <strong>CESAR, Prédio Brum</strong>';
-  el.parentElement.title = TEXTO_ORIGEM[totem.origem] || '';
 }
 
 // ---------- Voz (narração do caminho) ----------
@@ -115,7 +104,6 @@ const painel = criarPainel({
 let marcadores = null;
 
 painel.atualizarSelecao(estado.selecao);
-infoTotem();
 statusAcessivel('Use o joystick ou as setas para escolher um lugar.');
 
 LUGARES.forEach((l, i) => {
@@ -141,25 +129,13 @@ map?.on('load', () => {
   marcadores = criarMarcadores(map, {
     lugares: LUGARES,
     totem,
-    aoClicarLugar: (i) => selecionarDireto(i),
-    // No celular, arrastar o mapa começando no totem o tiraria do lugar sem querer.
-    totemArrastavel: !ehCelular(),
-    aoArrastarTotem: (pos) => {
-      totem = { ...pos, origem: 'ajustada' };
-      gravarJSON(CHAVE_TOTEM, totem);
-      if (estado.modo === 'rota') aplicarEfeitos(estado.aplicar('SELECT')); // a origem mudou
-      painel.atualizarDistancias(totem);
-      infoTotem();
-      statusAcessivel('Totem reposicionado. Escolha um lugar para ver o caminho.');
-    }
+    aoClicarLugar: (i) => selecionarDireto(i)
   });
 
   marcadores.atualizarSelecao(estado.selecao);
   fotos.forEach((url, i) => { if (url) marcadores.definirFoto(i, url); });
   camera.visaoGeral(0);
   statusAcessivel('Mapa pronto. Use o joystick ou as setas para escolher um lugar.');
-
-  if (totem.origem === 'estimada') geocodificarTotem();
 });
 
 let avisouErroMapa = false;
@@ -172,27 +148,6 @@ function avisarSemMapa(motivo) {
 }
 map?.on('error', (e) => avisarSemMapa((e && e.error && e.error.message) || 'erro de rede'));
 if (!map) avisarSemMapa('sem internet');
-
-// Acha o endereço da CESAR School uma vez (Nominatim); falhou, fica a estimativa.
-async function geocodificarTotem() {
-  const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), 6000);
-  try {
-    const url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br' +
-      '&viewbox=-34.885,-8.050,-34.860,-8.070&bounded=1&q=' + encodeURIComponent(ENDERECO_TOTEM);
-    const r = await fetch(url, { signal: ctl.signal });
-    if (!r.ok) return;
-    const j = await r.json();
-    if (!j.length) return;
-    totem = { lon: parseFloat(j[0].lon), lat: parseFloat(j[0].lat), origem: 'endereco' };
-    gravarJSON(CHAVE_TOTEM, totem);
-    if (marcadores) marcadores.moverTotem(totem);
-    painel.atualizarDistancias(totem);
-    infoTotem();
-    if (estado.modo === 'visao' && mapaPronto) camera.visaoGeral(1200);
-  } catch (e) { /* sem rede ou sem resultado: fica a estimativa */ }
-  finally { clearTimeout(timer); }
-}
 
 // ---------- Efeitos da máquina de estados ----------
 function selecionarDireto(i) {

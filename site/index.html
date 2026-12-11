@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recife em 15 minutos · Totem interativo do Recife Antigo</title>
+<meta name="description" content="Um totem no Recife Antigo: escolha um lugar com o joystick, veja o caminho a pé num mapa 3D, ouça as instruções e leve a rota no celular por QR code. Projeto da CESAR School.">
+<meta property="og:title" content="Recife em 15 minutos">
+<meta property="og:description" content="Um totem no Recife Antigo que mostra, com um joystick, o caminho a pé até museus, igrejas, praças e ruas do bairro.">
+<meta name="theme-color" content="#241e1e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23241e1e'/%3E%3Ctext x='20' y='28' font-family='Arial Narrow,sans-serif' font-size='22' font-weight='900' fill='%23dbeba9' text-anchor='middle'%3E15%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <div class="dentro topo-dentro">
+    <a class="marca" href="#inicio">Recife <small>em</small> <b>15</b> minutos</a>
+    <nav class="menu" aria-label="Seções">
+      <a href="#projeto">O projeto</a>
+      <a href="#entrega">O que entrega</a>
+      <a href="#lugares">Lugares</a>
+      <a href="#por-dentro">Por dentro</a>
+    </nav>
+    <a class="botao botao-amarelo botao-pequeno" href="#como-funciona">Como funciona</a>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <!-- Topo: a tela de espera do totem, com as artes de fotos/ passando sozinhas -->
+  <section class="hero" id="inicio">
+    <div class="dentro hero-dentro">
+      <div class="hero-texto">
+        <p class="rotulo">Totem interativo · Recife Antigo</p>
+        <h1>Recife em <span>15</span> minutos</h1>
+        <p class="lead">Um totem que mostra o bairro a pé. Com um joystick, a pessoa escolhe um lugar, vê o caminho num mapa 3D, ouve as instruções e leva a rota no celular.</p>
+        <div class="acoes">
+          <a class="botao botao-amarelo" href="#como-funciona">Veja como funciona</a>
+          <a class="botao botao-contorno" href="#entrega">O que ele entrega</a>
+        </div>
+      </div>
+
+      <figure class="hero-tela">
+        <div class="tela">
+          <div class="slides" id="slides">
+            <img class="slide visivel" src="../fotos/WhatsApp%20Image%202026-12-10%20at%2014.58.10.jpeg" alt="" width="1280" height="720">
+            <img class="slide" src="../fotos/WhatsApp%20Image%202026-12-10%20at%2014.58.11%20(3).jpeg" alt="" width="1280" height="720" decoding="async">
+            <img class="slide" src="../fotos/WhatsApp%20Image%202026-12-10%20at%2014.58.11%20(1).jpeg" alt="" width="1280" height="720" decoding="async">
+            <img class="slide" src="../fotos/WhatsApp%20Image%202026-12-10%20at%2014.58.12%20(1).jpeg" alt="" width="1280" height="720" decoding="async">
+            <img class="slide" src="../fotos/WhatsApp%20Image%202026-12-10%20at%2014.58.10%20(1).jpeg" alt="" width="1280" height="720" decoding="async">
+            <p class="dica" aria-hidden="true"><b>●</b> Mexa o joystick para começar</p>
+          </div>
+        </div>
+        <figcaption>A tela de espera do totem: sem ninguém por perto, as artes do projeto passam sozinhas.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- O projeto -->
+  <section class="secao secao-vermelha" id="projeto">
+    <div class="dentro duas-colunas">
+      <div>
+        <p class="rotulo">O projeto</p>
+        <h2>Você está aqui. O bairro está perto.</h2>
+        <p class="texto-grande">O ponto de partida é o CESAR School, no Prédio Brum (Av. Cais do Apolo, 77). Dali, o totem mostra o caminho a pé até museus, igrejas, praças e ruas do Recife Antigo, do Forte do Brum ao Marco Zero.</p>
+        <dl class="numeros">
+          <div><dt data-total>15</dt><dd>lugares cadastrados até agora</dd></div>
+          <div><dt>3</dt><dd>comandos: ↑ ↓ e o botão</dd></div>
+          <div><dt>1</dt><dd>QR code para levar a rota</dd></div>
+        </dl>
+      </div>
+      <img class="arte-aqui" src="../fotos/WhatsApp%20Image%202026-12-10%20at%2014.58.11.jpeg" alt="Arte do projeto: o contorno do Recife com um marcador e o texto “você está aqui”" width="1280" height="720" loading="lazy">
+    </div>
+  </section>
+
+  <!-- Como funciona: capturas do totem real -->
+  <section class="secao secao-lima" id="como-funciona">
+    <div class="dentro">
+      <p class="rotulo">Como funciona</p>
+      <h2>Do joystick ao celular, em três passos.</h2>
+
+      <ol class="passos">
+        <li class="passo">
+          <div class="tela"><img src="img/totem-lista.jpg" alt="Tela do totem: à esquerda, a lista de lugares com o Marco Zero selecionado; à direita, o mapa 3D do Recife Antigo com as fotos dos lugares nos marcadores" width="1600" height="900" loading="lazy"></div>
+          <div class="passo-texto">
+            <span class="num">01</span>
+            <h3>Escolha o lugar</h3>
+            <p>No primeiro movimento do joystick, a tela de espera dá lugar ao mapa. Para cima e para baixo percorrem a lista, com foto, endereço e distância de cada lugar. Segurando, a lista anda sozinha.</p>
+            <p class="teclas"><kbd>↑</kbd><kbd>↓</kbd> escolher o lugar</p>
+          </div>
+        </li>
+        <li class="passo">
+          <div class="tela"><img src="img/totem-apresentacao.jpg" alt="Tela do totem: a câmera chega perto do Marco Zero em 3D, com uma faixa mostrando a foto, o nome e o endereço do lugar" width="1600" height="900" loading="lazy"></div>
+          <div class="passo-texto">
+            <span class="num">02</span>
+            <h3>Conheça antes de ir</h3>
+            <p>Ao apertar o botão, a câmera se aproxima do lugar e dá uma volta lenta em torno dele, em 3D, com a foto, o nome e o endereço. Enquanto isso, o totem já calcula o caminho.</p>
+            <p class="teclas"><kbd>●</kbd> selecionar</p>
+          </div>
+        </li>
+        <li class="passo">
+          <div class="tela"><img src="img/totem-rota.jpg" alt="Tela do totem: o caminho a pé até o Marco Zero desenhado no mapa e, à direita, um card com distância, tempo estimado e o QR code da rota" width="1600" height="900" loading="lazy"></div>
+          <div class="passo-texto">
+            <span class="num">03</span>
+            <h3>Veja, ouça e leve o caminho</h3>
+            <p>O mapa mostra a rota inteira e um bonequinho faz o trajeto. O card traz a distância e o tempo a pé, e uma voz em português narra as curvas: <q>Vire à direita na Rua do Bom Jesus e siga por 130 metros.</q> O QR code abre o mesmo caminho no Google Maps do celular.</p>
+            <p class="teclas"><kbd>●</kbd> de novo para voltar</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- O que entrega: recortes do totem real, com a rota até o Paço do Frevo -->
+  <section class="secao secao-azul" id="entrega">
+    <div class="dentro">
+      <p class="rotulo">O que ele entrega</p>
+      <h2>O caminho, pronto para ir.</h2>
+      <p class="texto-medio">Escolhido o lugar, o totem entrega o caminho de quatro jeitos: no mapa, em números, no celular e em voz. Nas imagens, a rota do totem até o Paço do Frevo.</p>
+
+      <div class="entrega-grade">
+        <figure class="entrega-mapa">
+          <div class="tela"><img src="img/entrega-mapa.jpg" alt="Recorte do mapa 3D do totem: a linha azul do caminho a pé sai do totem, na Avenida Cais do Apolo, e chega ao Paço do Frevo; um ponto marca o bonequinho no meio do trajeto" width="1200" height="1040" loading="lazy"></div>
+          <figcaption><strong>O caminho no mapa.</strong> A rota a pé aparece desenhada no mapa 3D, e um bonequinho faz o trajeto do totem até o lugar.</figcaption>
+        </figure>
+        <div class="entrega-lado">
+          <img class="entrega-card" src="img/entrega-card.jpg" alt="Card da rota no totem: foto do Paço do Frevo, 730 m de distância a pé, 10 minutos de tempo estimado e o QR code para levar a rota no celular" width="600" height="796" loading="lazy">
+          <ul class="entrega-lista">
+            <li><strong>Distância e tempo a pé.</strong> O card mostra quanto falta e quanto tempo leva, com a foto do lugar.</li>
+            <li><strong>A rota no celular.</strong> O QR code abre o mesmo caminho no Google Maps: é só apontar a câmera.</li>
+          </ul>
+        </div>
+      </div>
+
+      <figure class="entrega-barra">
+        <div class="tela"><div class="barra-janela"><img src="img/entrega-barra.jpg" alt="Barra inferior do totem: os comandos do joystick (setas e botão), a escolha da voz, o botão Voz ligada e o botão Conectar joystick" width="2000" height="65" loading="lazy"></div></div>
+        <figcaption><strong>A voz que guia.</strong> Uma voz em português narra as curvas, duas vezes. Na barra de baixo do totem dá para trocar a voz, silenciar e conectar o joystick.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Lugares: montados a partir de js/config.js, o mesmo arquivo do totem -->
+  <section class="secao secao-amarela" id="lugares">
+    <div class="dentro">
+      <div class="lugares-topo">
+        <div>
+          <p class="rotulo">Os lugares</p>
+          <h2>Alguns lugares para ir a pé.</h2>
+          <p class="texto-medio">Estes são apenas alguns lugares cadastrados até agora: do Forte do Brum à Rua da Moeda, passando pelo Marco Zero, pelo Paço do Frevo e pela Sinagoga Kahal Zur Israel. O bairro tem muito mais, e a lista do totem aceita novos lugares.</p>
+          <p class="nota">A lista sai do mesmo arquivo que o totem usa (<code>js/config.js</code>): cadastrou lá, aparece aqui. As fotos vêm do projeto ou da Wikipédia, como no totem.</p>
+        </div>
+        <figure class="poster">
+          <img src="../fotos/WhatsApp%20Image%202026-12-10%20at%2014.58.12%20(2).jpeg" alt="Pôster com o mapa do Recife em vermelho, amarelo e azul" width="904" height="1280" loading="lazy">
+        </figure>
+      </div>
+      <ul class="grade-lugares" id="grade" aria-label="Lugares do totem"></ul>
+      <noscript><p class="nota">Ative o JavaScript para ver a lista de lugares.</p></noscript>
+    </div>
+  </section>
+
+  <!-- Por dentro -->
+  <section class="secao secao-tinta" id="por-dentro">
+    <div class="dentro">
+      <div class="por-dentro-topo">
+        <div>
+          <p class="rotulo">Por dentro</p>
+          <h2>Feito com peças simples.</h2>
+          <p class="texto-medio">Um Arduino, um navegador e serviços de mapa abertos. Não há instalação nem etapa de build: o totem é uma página web, servida por qualquer servidor estático.</p>
+        </div>
+        <img class="arte-icones" src="../fotos/WhatsApp%20Image%202026-12-10%20at%2014.58.10%20(2).jpeg" alt="Ilustrações do projeto: Torre Malakoff, sombrinha de frevo, caranguejo, rosa dos ventos e um casarão do Recife Antigo" width="1280" height="720" loading="lazy">
+      </div>
+
+      <ul class="tecnicas">
+        <li>
+          <h3>Joystick Arduino</h3>
+          <p>A placa lê o eixo vertical e o botão e manda uma linha curta (<code>J,y,0,b</code>) a 115200 baud, só quando algo muda. O navegador conecta sozinho pela Web Serial e reconecta se o cabo sair.</p>
+        </li>
+        <li>
+          <h3>Mapa 3D ilustrado</h3>
+          <p>MapLibre GL com os mapas do OpenFreeMap e um estilo próprio: prédios em 3D, fotos nos marcadores e uma câmera que gira em volta do lugar escolhido.</p>
+        </li>
+        <li>
+          <h3>Rota a pé</h3>
+          <p>O OSRM calcula o caminho e cada curva. Sem internet, o totem avisa e mostra a direção em linha reta.</p>
+        </li>
+        <li>
+          <h3>Voz em português</h3>
+          <p>A Web Speech API narra o caminho duas vezes, de preferência com uma voz neural pt-BR. Dá para silenciar (tecla M) e trocar a voz.</p>
+        </li>
+        <li>
+          <h3>QR code</h3>
+          <p>Gerado no próprio totem, com o caminho a pé no Google Maps, do totem até o lugar.</p>
+        </li>
+        <li>
+          <h3>Fotos dos lugares</h3>
+          <p>Primeiro um arquivo do projeto; se não houver, a foto da Wikipédia; se nada existir, a inicial do lugar.</p>
+        </li>
+        <li>
+          <h3>Tela de espera</h3>
+          <p>Depois de 2 minutos sem ninguém, as artes do projeto passam a cada 8 segundos, com esmaecimento e um zoom lento.</p>
+        </li>
+        <li>
+          <h3>Testes</h3>
+          <p><code>npm test</code> confere a narração, a voz, a máquina de estados, o joystick e os dados dos lugares. Uma coordenada digitada errada é pega antes de chegar ao totem.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <div class="dentro rodape-grade">
+    <div>
+      <a class="marca" href="#inicio">Recife <small>em</small> <b>15</b> minutos</a>
+      <p>Projeto da CESAR School para o Recife Antigo.</p>
+      <p><a href="https://github.com/haelz-rps/cidadedos15">Código no GitHub</a> · Licença GPL-3.0</p>
+    </div>
+    <div class="creditos">
+      <h2>Créditos</h2>
+      <p>Mapa: OpenFreeMap · © OpenMapTiles · dados © colaboradores do OpenStreetMap. Rotas: OSRM. Fotos dos lugares: arquivos do projeto (fontes e licenças em <a href="https://github.com/haelz-rps/cidadedos15/blob/main/assets/img/README.md">assets/img</a>) e Wikipédia / Wikimedia Commons. Pôster do mapa: terraink.app, © colaboradores do OpenStreetMap.</p>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="site.js"></script>
+</body>
+</html>

@@ -63,8 +63,8 @@ lugar.
 | --------------------------------- | ----------------------------------------- | -------------------- | --------------------------------------- |
 | Escolher o lugar                  | cima / baixo (segurando, repete)          | `↑` / `↓`            | clique no item da lista ou no pino      |
 | Ver o caminho                     | botão                                     | `Enter`              | clique no item que já está selecionado  |
-| Pular a apresentação              | botão                                     | `Enter`              | —                                       |
-| Voltar (fechar a rota)            | botão de novo                             | `Enter` ou `Esc`     | —                                       |
+| Pular a apresentação              | botão                                     | `Enter`              | toque na faixa da apresentação (celular) |
+| Voltar (fechar a rota)            | botão de novo                             | `Enter` ou `Esc`     | botão "← Voltar" do card (celular)     |
 | Fechar a rota e trocar de lugar   | cima / baixo                              | `↑` / `↓`            | clique em outro item ou pino            |
 | Mostrar o bairro inteiro          | —                                         | `Esc`                | —                                       |
 | Zoom                              | —                                         | `+` / `−`            | roda do mouse ou pinça                  |
@@ -81,6 +81,27 @@ Detalhes do joystick:
 O teclado espelha o joystick para testar sem a placa. Depois de um clique num
 botão da barra, o foco sai dele, para que `Enter` e as setas voltem a mexer na
 lista; quem navega com `Tab` mantém o foco normal.
+
+## No celular
+
+Em telas de até 700 px de largura (celular em pé), o painel muda de lugar para
+o mapa aparecer:
+
+- **Em cima**, o título e o chip "Você está aqui", menores.
+- **Embaixo**, os lugares numa faixa que desliza para os lados. Um toque escolhe
+  o lugar e leva o mapa até ele; o botão "Ver o caminho →" (ou outro toque no
+  mesmo item) abre a rota.
+- **A apresentação** cobre a faixa enquanto a câmera gira; um toque nela pula
+  direto para o caminho.
+- **O card da rota** sobe por cima da faixa, sem a foto e sem o QR code. No lugar
+  deles vêm os botões "← Voltar" e "Abrir no Google Maps".
+- **A barra de baixo** mostra só a voz: o botão "Conectar joystick" some.
+- **O totem não se arrasta**, para não sair do lugar quando a pessoa arrasta o
+  mapa.
+
+O mapa mede o espaço que o cabeçalho e a faixa ocupam (`js/mapa/mapa.js`) e
+centraliza os voos e a rota na área livre. O limite de 700 px está em
+`css/styles.css` e em `js/util/tela.js`; mude os dois juntos.
 
 ## Barra inferior
 

@@ -12,7 +12,7 @@ const SVG_TOTEM =
   '<rect x="10" y="54" width="10" height="6" rx="1.5" fill="#2f8f4e" stroke="#fff" stroke-width="1.5"/>' +
   '</svg>';
 
-export function criarMarcadores(map, { lugares, totem, aoClicarLugar, aoArrastarTotem }) {
+export function criarMarcadores(map, { lugares, totem, aoClicarLugar, aoArrastarTotem, totemArrastavel = true }) {
   const pinos = [];
 
   lugares.forEach((l, i) => {
@@ -31,9 +31,9 @@ export function criarMarcadores(map, { lugares, totem, aoClicarLugar, aoArrastar
 
   const elTotem = document.createElement('div');
   elTotem.className = 'totem-marc';
-  elTotem.title = 'Totem. Arraste para ajustar a posição.';
+  elTotem.title = totemArrastavel ? 'Totem. Arraste para ajustar a posição.' : 'Totem';
   elTotem.innerHTML = '<span class="halo"></span>' + SVG_TOTEM;
-  const totemMarker = new maplibregl.Marker({ element: elTotem, anchor: 'bottom', draggable: true })
+  const totemMarker = new maplibregl.Marker({ element: elTotem, anchor: 'bottom', draggable: totemArrastavel })
     .setLngLat([totem.lon, totem.lat]).addTo(map);
   totemMarker.on('dragend', () => {
     const p = totemMarker.getLngLat();

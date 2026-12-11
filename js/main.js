@@ -19,6 +19,7 @@ import { instalarTeclado } from './controles/teclado.js';
 import { instalarSerial } from './controles/serial.js';
 import { criarVoz, rotuloDaVoz } from './audio/voz.js';
 import { montarNarracao } from './audio/narracao.js';
+import { ehCelular } from './util/tela.js';
 
 // ---------- Estado e dados ----------
 const estado = criarEstado(LUGARES.length);
@@ -141,6 +142,8 @@ map?.on('load', () => {
     lugares: LUGARES,
     totem,
     aoClicarLugar: (i) => selecionarDireto(i),
+    // No celular, arrastar o mapa começando no totem o tiraria do lugar sem querer.
+    totemArrastavel: !ehCelular(),
     aoArrastarTotem: (pos) => {
       totem = { ...pos, origem: 'ajustada' };
       gravarJSON(CHAVE_TOTEM, totem);
@@ -359,6 +362,15 @@ for (const [tipo, seletor] of [['click', 'button'], ['change', 'select']]) {
     if (alvo && ultimoFoiPonteiro) alvo.blur();
   });
 }
+
+// Toque (celular): a faixa da apresentação pula para o caminho e o "Voltar" do
+// card faz o mesmo que apertar o botão do joystick de novo.
+document.getElementById('apresentacao').addEventListener('click', () => {
+  if (pularApresentacao) emitir('SELECT');
+});
+document.getElementById('rcVoltar').addEventListener('click', () => {
+  if (estado.modo === 'rota') emitir('SELECT');
+});
 
 instalarTeclado(emitir, map);
 instalarSerial({

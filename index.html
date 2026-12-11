@@ -41,6 +41,11 @@
       <p><strong>Leve a rota no celular</strong>Aponte a câmera para o código e abra o caminho no Google Maps.</p>
     </div>
     <p class="voltar-dica">Aperte o botão <b>●</b> de novo para voltar</p>
+    <!-- No celular: no lugar do QR code e do joystick -->
+    <div class="acoes-toque">
+      <button type="button" class="voltar" id="rcVoltar">← Voltar</button>
+      <a class="abrir-maps" id="rcLink" target="_blank" rel="noopener">Abrir no Google Maps</a>
+    </div>
   </div>
 </aside>
 
@@ -50,7 +55,7 @@
     <span class="ap-rotulo">Conheça</span>
     <h2 id="apNome"></h2>
     <p id="apNota"></p>
-    <p class="ap-dica"><b>●</b> aperte para ir direto ao caminho</p>
+    <p class="ap-dica"><span class="so-joystick"><b>●</b> aperte para ir direto ao caminho</span><span class="so-toque">Toque aqui para ir direto ao caminho</span></p>
   </div>
   <div class="ap-progresso"></div>
 </div>
@@ -78,7 +83,7 @@
 <div id="descanso" class="descanso ativo" aria-hidden="true">
   <div class="slide"><div class="slide-fundo"></div><div class="slide-img"></div></div>
   <div class="slide"><div class="slide-fundo"></div><div class="slide-img"></div></div>
-  <p class="descanso-dica"><b>●</b> Mexa o joystick para começar</p>
+  <p class="descanso-dica"><b class="so-joystick">●</b> <span class="so-joystick">Mexa o joystick para começar</span><span class="so-toque">Toque na tela para começar</span></p>
 </div>
 
 <p id="status" class="sr-only" role="status" aria-live="polite"></p>

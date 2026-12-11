@@ -24,7 +24,8 @@ export function criarPainel({ lugares, totem, aoEscolher }) {
     dist.className = 'dist';
     const acao = document.createElement('span');
     acao.className = 'acao';
-    acao.innerHTML = '<b>●</b> Selecionar para ver o caminho';
+    acao.innerHTML = '<b class="so-joystick">●</b><span class="so-joystick">Selecionar para ver o caminho</span>' +
+      '<span class="so-toque">Ver o caminho →</span>'; // no celular, o toque no item selecionado abre a rota
     corpo.append(h3, nota, dist, acao);
 
     li.append(foto, corpo);

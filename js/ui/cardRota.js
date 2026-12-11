@@ -18,6 +18,7 @@ export function criarCardRota() {
   const dist = document.getElementById('rcDist');
   const tempo = document.getElementById('rcTempo');
   const qrBox = document.getElementById('qrBox');
+  const link = document.getElementById('rcLink'); // no celular, no lugar do QR
 
   function atualizarRota(rota, calculando) {
     dist.textContent = formatarDistancia(rota.dist);
@@ -39,10 +40,12 @@ export function criarCardRota() {
       onde.textContent = lugar.nota;
       capa.style.backgroundImage = foto ? 'url("' + foto + '")' : '';
       atualizarRota(rota, calculando);
+      const url = linkRota(totem, lugar);
+      link.href = url;
 
       try {
         const q = qrcode(0, 'M');
-        q.addData(linkRota(totem, lugar));
+        q.addData(url);
         q.make();
         qrBox.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
       } catch (e) {
